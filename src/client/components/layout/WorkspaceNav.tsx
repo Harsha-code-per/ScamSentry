@@ -1,12 +1,12 @@
 /**
- * Desktop sidebar rail and mobile bottom tab bar navigation components with minimal geometric icons.
+ * Desktop sidebar rail (with grouped links and integrated language switcher) and mobile bottom tabs.
  * Collaborators: src/client/components/layout/WorkspaceShell.tsx, src/client/config/nav.ts
  * Governs: ACCESSIBILITY.md › Landmarks and Navigation
  */
 import type { JSX } from 'react';
 import type { Locale } from '../../../shared/types/contracts.js';
 import { UI_COPY } from '../../config/labels.js';
-import { getNavLabel, WORKSPACE_NAV } from '../../config/nav.js';
+import { getNavLabel, WORKSPACE_NAV, type WorkspaceNavItem } from '../../config/nav.js';
 import type { AppRoute } from '../../types/ui-state.js';
 import { BrandLogo } from './BrandLogo.js';
 
@@ -34,21 +34,26 @@ function NavIcon({ route }: { readonly route: Exclude<AppRoute, '/'> }): JSX.Ele
   );
 }
 
-function SidebarNavList({
+function SidebarGroup({
+  title,
+  items,
   route,
   locale,
   collapsed,
   onNavigate,
 }: {
+  readonly title: string;
+  readonly items: readonly WorkspaceNavItem[];
   readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
   readonly collapsed: boolean;
   readonly onNavigate: (route: AppRoute) => void;
 }): JSX.Element {
   return (
-    <nav aria-label="Primary modules">
+    <div>
+      {!collapsed && <p className="ws-nav-section-label">{title}</p>}
       <ul className="ws-nav-list">
-        {WORKSPACE_NAV.map((item) => (
+        {items.map((item) => (
           <li key={item.to}>
             <a
               href={item.to}
@@ -65,25 +70,57 @@ function SidebarNavList({
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   );
 }
 
-/** Render collapsible desktop workspace navigation rail. */
-export function SidebarRail({
-  route,
-  locale,
-  collapsed,
-  onToggleCollapse,
-  onNavigate,
-}: {
+function resolveLanguageButtonText(
+  locale: Locale,
+  collapsed: boolean,
+  compactLabel: string,
+): string {
+  if (!collapsed) return compactLabel;
+  return locale === 'en' ? 'हिं' : 'EN';
+}
+
+function SidebarBottom(props: {
+  readonly locale: Locale;
+  readonly collapsed: boolean;
+  readonly onToggleLocale: () => void;
+}): JSX.Element {
+  const { locale, collapsed, onToggleLocale } = props;
+  const copy = UI_COPY[locale];
+
+  return (
+    <div className="ws-sidebar-bottom">
+      <button
+        type="button"
+        className="ws-sidebar-lang-btn"
+        lang={locale === 'en' ? 'hi' : 'en'}
+        aria-label={copy.switchLanguageLabel}
+        onClick={onToggleLocale}
+      >
+        {resolveLanguageButtonText(locale, collapsed, copy.switchLanguageCompact)}
+      </button>
+      {!collapsed && <p className="ws-sidebar-note">{copy.privacyGuarantee}</p>}
+    </div>
+  );
+}
+
+/** Render collapsible Cadence-style white sidebar with integrated language control. */
+export function SidebarRail(props: {
   readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
   readonly collapsed: boolean;
   readonly onToggleCollapse: () => void;
+  readonly onToggleLocale: () => void;
   readonly onNavigate: (route: AppRoute) => void;
 }): JSX.Element {
+  const { route, locale, collapsed, onToggleCollapse, onToggleLocale, onNavigate } = props;
   const copy = UI_COPY[locale];
+  const inspectTitle = locale === 'hi' ? 'जांच' : 'Inspect';
+  const protectTitle = locale === 'hi' ? 'सुरक्षा' : 'Protection';
+
   return (
     <aside className={`ws-sidebar${collapsed ? ' collapsed' : ''}`} aria-label="Workspace tools">
       <div className="ws-sidebar-header">
@@ -95,7 +132,7 @@ export function SidebarRail({
             onNavigate('/');
           }}
         >
-          <BrandLogo size={28} />
+          <BrandLogo size={26} />
           {!collapsed && <span>{copy.brandTitle}</span>}
         </a>
         <button
@@ -108,8 +145,25 @@ export function SidebarRail({
           {collapsed ? '→' : '←'}
         </button>
       </div>
-      <SidebarNavList route={route} locale={locale} collapsed={collapsed} onNavigate={onNavigate} />
-      {!collapsed && <p className="ws-sidebar-footer">{copy.privacyGuarantee}</p>}
+      <nav aria-label="Primary modules" style={{ display: 'grid', gap: '1rem', width: '100%' }}>
+        <SidebarGroup
+          title={inspectTitle}
+          items={WORKSPACE_NAV.slice(0, 2)}
+          route={route}
+          locale={locale}
+          collapsed={collapsed}
+          onNavigate={onNavigate}
+        />
+        <SidebarGroup
+          title={protectTitle}
+          items={WORKSPACE_NAV.slice(2)}
+          route={route}
+          locale={locale}
+          collapsed={collapsed}
+          onNavigate={onNavigate}
+        />
+      </nav>
+      <SidebarBottom locale={locale} collapsed={collapsed} onToggleLocale={onToggleLocale} />
     </aside>
   );
 }

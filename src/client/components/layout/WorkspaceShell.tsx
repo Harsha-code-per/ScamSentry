@@ -1,13 +1,12 @@
 /**
- * Multi-module workspace shell with collapsible desktop sidebar, mobile tab bar, and focus management.
- * Moves keyboard focus to <main> on route transitions for effortless screen-reader navigation.
+ * Multi-module workspace shell with full-height sidebar on desktop (zero redundant topbar),
+ * compact mobile header/tab bar on small screens, and focus management on route changes.
  * Collaborators: WorkspaceNav.tsx, BrandLogo.tsx
  * Governs: ACCESSIBILITY.md › Landmarks and Focus Management
  */
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
 import type { Locale } from '../../../shared/types/contracts.js';
 import { UI_COPY } from '../../config/labels.js';
-import { getNavLabel, WORKSPACE_NAV } from '../../config/nav.js';
 import type { AppRoute } from '../../types/ui-state.js';
 import { BrandLogo } from './BrandLogo.js';
 import { MobileBottomTabs, SidebarRail } from './WorkspaceNav.js';
@@ -21,59 +20,43 @@ export interface WorkspaceShellProps {
   readonly children: ReactNode;
 }
 
-function getCurrentLabel(route: Exclude<AppRoute, '/'>, locale: Locale): string {
-  const match = WORKSPACE_NAV.find((item) => item.to === route);
-  return match ? getNavLabel(match, locale) : '';
-}
-
-function WorkspaceTopbar({
-  route,
+function MobileCompactHeader({
   locale,
   onToggleLocale,
   onNavigate,
 }: {
-  readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
   readonly onToggleLocale: () => void;
   readonly onNavigate: (route: AppRoute) => void;
 }): JSX.Element {
   const copy = UI_COPY[locale];
   return (
-    <header className="ws-topbar">
-      <div className="ws-topbar-left">
-        <a
-          href="/"
-          className="ws-topbar-mobile-brand"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
-        >
-          <BrandLogo size={24} />
-          <span>{copy.brandTitle}</span>
-        </a>
-        <div className="ws-breadcrumb" aria-label="Breadcrumb">
-          <span className="ws-crumb-root">{copy.brandTitle}</span>
-          <span aria-hidden="true">/</span>
-          <span className="ws-crumb-current">{getCurrentLabel(route, locale)}</span>
-        </div>
-      </div>
-      <div className="ws-topbar-right">
-        <button
-          type="button"
-          className="landing-lang-btn"
-          lang={locale === 'en' ? 'hi' : 'en'}
-          aria-label={copy.switchLanguageLabel}
-          onClick={onToggleLocale}
-        >
-          {copy.switchLanguageCompact}
-        </button>
-      </div>
+    <header className="ws-mobile-header">
+      <a
+        href="/"
+        className="ws-mobile-brand"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate('/');
+        }}
+      >
+        <BrandLogo size={24} />
+        <span>{copy.brandTitle}</span>
+      </a>
+      <button
+        type="button"
+        className="landing-lang-btn"
+        lang={locale === 'en' ? 'hi' : 'en'}
+        aria-label={copy.switchLanguageLabel}
+        onClick={onToggleLocale}
+      >
+        {copy.switchLanguageCompact}
+      </button>
     </header>
   );
 }
 
-/** Wrap workspace pages with persistent sidebar, topbar, mobile tabs, and skip link. */
+/** Wrap workspace pages with full-height sidebar, mobile navigation, and skip link. */
 export function WorkspaceShell({
   route,
   locale,
@@ -107,11 +90,11 @@ export function WorkspaceShell({
         onToggleCollapse={() => {
           setCollapsed((prev) => !prev);
         }}
+        onToggleLocale={onToggleLocale}
         onNavigate={onNavigate}
       />
       <div className="ws-main-column">
-        <WorkspaceTopbar
-          route={route}
+        <MobileCompactHeader
           locale={locale}
           onToggleLocale={onToggleLocale}
           onNavigate={onNavigate}

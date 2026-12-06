@@ -18,23 +18,28 @@ function PresetButtonStrip({
   readonly onApplyPreset: (preset: ThreatPreset) => void;
 }): JSX.Element {
   return (
-    <div
-      className="preset-strip"
-      role="group"
-      aria-label={locale === 'hi' ? 'उदाहरण चुनें' : 'Load sample message'}
-    >
-      {THREAT_PRESETS.map((preset) => (
-        <button
-          key={preset.id}
-          type="button"
-          className="preset-chip"
-          onClick={() => {
-            onApplyPreset(preset);
-          }}
-        >
-          {locale === 'hi' ? preset.labelHi : preset.labelEn}
-        </button>
-      ))}
+    <div>
+      <p className="preset-row-label">
+        {locale === 'hi' ? 'उदाहरण संदेश भरें:' : 'Try a realistic sample:'}
+      </p>
+      <div
+        className="preset-strip"
+        role="group"
+        aria-label={locale === 'hi' ? 'उदाहरण चुनें' : 'Load sample message'}
+      >
+        {THREAT_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            className="preset-chip"
+            onClick={() => {
+              onApplyPreset(preset);
+            }}
+          >
+            {locale === 'hi' ? preset.labelHi : preset.labelEn}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

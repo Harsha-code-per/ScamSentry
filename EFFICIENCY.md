@@ -17,5 +17,5 @@ ScamSentry is engineered to stay fast on entry-level smartphones while minimizin
 ## Measured Client Build Chunks
 
 - `index.html`: `0.88 kB` (`0.50 kB` gzip)
-- Main CSS (`tokens.css` + `base.css` + `landing.css` + `workspace.css`): `25.09 kB` (`5.25 kB` gzip)
-- Lazy chunks: `SocialEngineeringPage` (`1.45 kB` gzip), `PreventionPage` (`1.66 kB` gzip), `UrlInspectorPage` (`2.45 kB` gzip), `ScannerPage` (`5.35 kB` gzip)
+- Main CSS (`tokens.css` + `base.css` + `landing.css` + `workspace.css`): `26.07 kB` (`5.34 kB` gzip)
+- Lazy chunks: `SocialEngineeringPage` (`1.45 kB` gzip), `PreventionPage` (`1.66 kB` gzip), `UrlInspectorPage` (`2.45 kB` gzip), `ScannerPage` (`5.39 kB` gzip)

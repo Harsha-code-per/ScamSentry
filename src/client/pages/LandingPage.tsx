@@ -1,13 +1,12 @@
 /**
- * Cinematic Landing Page with asymmetrical full-viewport hero, swirling particle canvas,
- * clean editorial navbar, and scroll story sections.
- * Collaborators: HeroParticleCanvas.tsx, BrandLogo.tsx, LandingBands.tsx
+ * Cinematic Landing Page with centered editorial hero, warm cream atmosphere,
+ * clean navbar, and scroll story sections.
+ * Collaborators: BrandLogo.tsx, LandingBands.tsx
  * Governs: ACCESSIBILITY.md › Landmarks, PROBLEM_ALIGNMENT.md › Core Story
  */
 import type { JSX } from 'react';
 import type { Locale } from '../../shared/types/contracts.js';
 import { BrandLogo } from '../components/layout/BrandLogo.js';
-import { HeroParticleCanvas } from '../components/layout/HeroParticleCanvas.js';
 import { LandingBands } from '../components/layout/LandingBands.js';
 import { UI_COPY } from '../config/labels.js';
 import type { AppRoute } from '../types/ui-state.js';
@@ -81,7 +80,6 @@ export function LandingPage(props: LandingPageProps): JSX.Element {
       <LandingHeader {...props} />
       <main id="landing-main" tabIndex={-1}>
         <section className="landing-hero-stage" aria-labelledby="landing-h1">
-          <HeroParticleCanvas />
           <div className="landing-container">
             <div className="landing-hero-content">
               <h1 id="landing-h1">{copy.heroHeadline}</h1>
