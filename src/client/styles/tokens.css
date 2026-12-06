@@ -1,0 +1,37 @@
+/* ScamSentry Design Tokens — Forensic Fraud Desk & Civic Indigo Palette */
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-sidebar: #f3f1eb;
+  --bg-sidebar-hover: #e6e3da;
+  --ink-primary: #111827;
+  --ink-secondary: #4b5563;
+  --ink-muted: #525866;
+  --border-hairline: #ddd8ce;
+  --border-strong: #c4bdb0;
+  --brand-indigo: #1e1b4b;
+  --brand-indigo-hover: #312e81;
+  --brand-soft: #eef2ff;
+  --accent-gold: #b45309;
+  --accent-gold-bg: #fef3c7;
+  --status-high: #b91c1c;
+  --status-high-bg: #fef2f2;
+  --status-high-border: #fecaca;
+  --status-warn: #92400e;
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: #fde68a;
+  --status-safe: #0f766e;
+  --status-safe-bg: #f0fdfa;
+  --status-safe-border: #99f6e4;
+  --focus-ring: #1e1b4b;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px rgba(30, 27, 75, 0.06);
+  --shadow-stage: 0 20px 50px rgba(30, 27, 75, 0.12), 0 2px 8px rgba(17, 24, 39, 0.06);
+  --font-sans:
+    'Noto Sans Variable', 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
