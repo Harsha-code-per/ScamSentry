@@ -53,15 +53,13 @@ function buildDomainAnatomy(parsed: ParsedUrlParts): InspectUrlResponse['anatomy
 }
 
 function buildUrlGuidance(verdict: RiskVerdict, locale: 'en' | 'hi'): ActionStep[] {
+  const priority = verdict === 'LIKELY_SAFE' ? 'verify' : 'immediate';
   if (locale === 'hi') {
     return [
       {
         id: 'url-verify-official',
-        priority: verdict === 'LIKELY_SAFE' ? 'verify' : 'immediate',
-        title:
-          verdict === 'HIGH_RISK'
-            ? 'इस लिंक को बिल्कुल न खोलें'
-            : 'ब्राउज़र में आधिकारिक वेबसाइट स्वयं टाइप करें',
+        priority,
+        title: verdict === 'HIGH_RISK' ? 'इस लिंक को बिल्कुल न खोलें' : 'आधिकारिक वेबसाइट स्वयं टाइप करें',
         detail: 'किसी भी SMS या ईमेल लिंक के बजाय सीधे आधिकारिक ऐप या बैंक की सत्यापित वेबसाइट खोलें।',
         officialLinkLabel: OFFICIAL_CONTACTS.cyberPortalLabelHi,
         officialLinkHref: OFFICIAL_CONTACTS.cyberPortalUrl,
@@ -71,13 +69,13 @@ function buildUrlGuidance(verdict: RiskVerdict, locale: 'en' | 'hi'): ActionStep
   return [
     {
       id: 'url-verify-official',
-      priority: verdict === 'LIKELY_SAFE' ? 'verify' : 'immediate',
+      priority,
       title:
         verdict === 'HIGH_RISK'
           ? 'Do not open or log into this link'
-          : 'Navigate directly via official app or bookmark',
+          : 'Navigate directly via official app',
       detail:
-        'Look closely at the bold registrable domain before the first slash. Type the official website manually instead of trusting unsolicited links.',
+        'Inspect the registrable domain before the first slash and type the official URL manually.',
       officialLinkLabel: OFFICIAL_CONTACTS.cyberPortalLabelEn,
       officialLinkHref: OFFICIAL_CONTACTS.cyberPortalUrl,
     },
