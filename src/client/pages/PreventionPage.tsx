@@ -36,6 +36,29 @@ function usePreventionData(locale: Locale) {
   return { drills, telemetry, errorText };
 }
 
+function TelemetryCounterCard({
+  telemetry,
+  locale,
+}: {
+  readonly telemetry: TelemetrySummary;
+  readonly locale: Locale;
+}): JSX.Element {
+  const title =
+    locale === 'hi'
+      ? 'सत्र सामुदायिक सुरक्षा काउंटर (गोपनीय):'
+      : 'Session Community Shield Counter (Anonymous):';
+  const summary =
+    locale === 'hi'
+      ? `${String(telemetry.totalScans)} कुल जांच • ${String(telemetry.highRiskCount)} उच्च-जोखिम स्कैम पकड़े गए`
+      : `${String(telemetry.totalScans)} total checks • ${String(telemetry.highRiskCount)} high-risk scams flagged`;
+
+  return (
+    <div className="panel-card" style={{ marginBottom: '1rem' }}>
+      <strong>{title}</strong> <span>{summary}</span>
+    </div>
+  );
+}
+
 /** Render the Prevention Playbook, Live Helplines, and Spot-the-Scam Drill page. */
 export function PreventionPage({ locale }: { readonly locale: Locale }): JSX.Element {
   const copy = UI_COPY[locale];
@@ -56,15 +79,7 @@ export function PreventionPage({ locale }: { readonly locale: Locale }): JSX.Ele
           {copy.emergencyCta}
         </a>
       </div>
-      {telemetry && (
-        <div className="panel-card" style={{ marginBottom: '1rem' }}>
-          <strong>Session Community Shield Counter (Anonymous):</strong>{' '}
-          <span>
-            {String(telemetry.totalScans)} total checks • {String(telemetry.highRiskCount)}{' '}
-            high-risk scams flagged
-          </span>
-        </div>
-      )}
+      {telemetry && <TelemetryCounterCard telemetry={telemetry} locale={locale} />}
       {errorText ? (
         <div className="panel-card" role="alert">
           <p style={{ margin: 0, color: 'var(--status-high)' }}>{errorText}</p>
