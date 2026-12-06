@@ -114,7 +114,7 @@ describe('App routing and workspace pages', () => {
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /Social-Engineering/ })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Manipulation Lab' })).toBeInTheDocument();
     });
 
     await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
@@ -166,10 +166,8 @@ describe('Workspace error paths and landing cards', () => {
     const user = userEvent.setup();
     stubWorkspaceFetch();
     render(<App />);
-    const openModuleLinks = screen.getAllByRole('link', { name: 'Open module →' });
-    const firstCardLink = openModuleLinks.at(0);
-    expect(firstCardLink).toBeDefined();
-    if (firstCardLink) await user.click(firstCardLink);
+    const cardLink = screen.getByRole('link', { name: /Phishing SMS & WhatsApp/ });
+    await user.click(cardLink);
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Threat Scanner/ })).toBeInTheDocument();
     });

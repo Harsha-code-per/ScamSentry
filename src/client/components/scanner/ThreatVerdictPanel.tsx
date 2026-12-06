@@ -1,5 +1,5 @@
 /**
- * Result-first Threat Verdict panel displaying risk meter, plain-language AI explanation,
+ * Result-first Threat Verdict panel displaying risk meter, plain-language explanation,
  * context-adapted action plan, verbatim flagged quotes, and psychological tactic telemetry.
  * Moves focus to the verdict heading when new analysis results arrive.
  * Collaborators: ActionPlanList.tsx, src/client/pages/ScannerPage.tsx
@@ -32,16 +32,9 @@ function verdictLabel(verdict: RiskVerdict, locale: Locale): string {
   return 'LOW RISK: Appears Safe';
 }
 
-function formatSourceBadge(data: AnalyzeThreatResponse): string {
-  if (data.explanationSource !== 'gemini-ai') {
-    return 'Deterministic Rules Engine';
-  }
-  return data.cacheHit ? `Gemini AI (${data.modelUsed}) • Cached` : `Gemini AI (${data.modelUsed})`;
-}
-
 function TacticBarsSvg({ data }: { readonly data: AnalyzeThreatResponse }): JSX.Element {
   return (
-    <div style={{ marginTop: '1rem' }}>
+    <div style={{ marginTop: '1.1rem' }}>
       <h3 style={{ fontSize: '0.96rem', margin: '0 0 0.5rem' }}>Manipulation Tactic Profile</h3>
       <svg
         viewBox="0 0 420 156"
@@ -54,19 +47,19 @@ function TacticBarsSvg({ data }: { readonly data: AnalyzeThreatResponse }): JSX.
           const barWidth = Math.max(4, Math.round((item.score / 100) * 230));
           return (
             <g key={item.tactic}>
-              <text x="0" y={y + 13} fontSize="11" fill="#4b5563">
+              <text x="0" y={y + 13} fontSize="11" fill="#43534d">
                 {item.tactic.replace('_', ' ')}
               </text>
-              <rect x="135" y={y + 2} width="230" height="12" rx="4" fill="#f1efe9" />
+              <rect x="135" y={y + 2} width="230" height="12" rx="6" fill="#f3f2eb" />
               <rect
                 x="135"
                 y={y + 2}
                 width={barWidth}
                 height="12"
-                rx="4"
+                rx="6"
                 fill={item.active ? '#b91c1c' : '#9ca3af'}
               />
-              <text x="374" y={y + 12} fontSize="11" fill="#111827" fontWeight="700">
+              <text x="374" y={y + 12} fontSize="11" fill="#0c201b" fontWeight="700">
                 {String(item.score)}
               </text>
             </g>
@@ -105,12 +98,11 @@ function VerdictSummaryCard({
         aria-label={`Risk score ${String(data.riskScore)} out of 100`}
       />
       <p style={{ margin: '0 0 0.4rem', fontWeight: 700 }}>{data.explanation.headlineSummary}</p>
-      <p style={{ margin: '0 0 0.5rem', fontSize: '0.88rem', color: '#111827' }}>
+      <p style={{ margin: '0 0 0.45rem', fontSize: '0.88rem', color: '#0c201b' }}>
         {data.explanation.plainLanguageWhy}
       </p>
-      <p className="mono" style={{ margin: 0, fontSize: '0.74rem', color: '#4b5563' }}>
-        Attribution: {formatSourceBadge(data)} • Channel: {data.detectedChannel.replace('_', ' ')} •
-        Confidence: {data.confidenceLabel}
+      <p style={{ margin: 0, fontSize: '0.76rem', color: '#43534d' }}>
+        Channel: {data.detectedChannel.replace('_', ' ')} · Confidence: {data.confidenceLabel}
       </p>
     </div>
   );
@@ -129,7 +121,7 @@ function VerdictIdleOrError({
       <section className="panel-card" aria-live="polite" role="status">
         <h2 style={{ marginTop: 0 }}>{copy.analyzingBtn}</h2>
         <p style={{ color: 'var(--ink-secondary)', marginBottom: 0 }}>
-          Running URL homoglyph checks, credential heuristics, and plain-language explanation…
+          Inspecting domain lookalikes, urgency markers, and payment traps…
         </p>
       </section>
     );
@@ -145,12 +137,12 @@ function VerdictIdleOrError({
   return (
     <section className="panel-card" aria-live="polite">
       <h2 style={{ marginTop: 0 }}>
-        {locale === 'hi' ? 'फोरेंसिक परिणाम यहाँ दिखेंगे' : 'Forensic Verdict Ready'}
+        {locale === 'hi' ? 'जांच परिणाम यहाँ दिखेंगे' : 'Inspection Results'}
       </h2>
       <p style={{ color: 'var(--ink-secondary)', marginBottom: 0 }}>
         {locale === 'hi'
-          ? 'ऊपर दिए गए किसी 1-टैप उदाहरण को चुनें या कोई संदेश पेस्ट करके जांच शुरू करें।'
-          : 'Tap any sample preset on the left or paste a suspicious message, offer, email, or link to inspect it.'}
+          ? 'ऊपर दिए गए किसी उदाहरण को चुनें या कोई संदेश पेस्ट करके जांच शुरू करें।'
+          : 'Pick a sample message on the left or paste any SMS, email, offer, or link to inspect it.'}
       </p>
     </section>
   );

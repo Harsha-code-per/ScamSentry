@@ -32,7 +32,11 @@ test.describe('ScamSentry live production verification', () => {
     await assertCleanPage(page);
 
     await page.getByRole('button', { name: /English/ }).click();
-    await page.locator('#landing-main').getByRole('link', { name: 'Open Scam Shield' }).click();
+    await page
+      .locator('#landing-main')
+      .getByRole('link', { name: 'Open Threat Scanner' })
+      .first()
+      .click();
     await expect(page.getByRole('heading', { name: /Threat Scanner/ })).toBeVisible();
     await assertCleanPage(page);
 
@@ -46,7 +50,7 @@ test.describe('ScamSentry live production verification', () => {
     await page.goto('/app/scanner');
     await page.getByRole('button', { name: 'SBI KYC SMS' }).click();
     await page.getByLabel('Sent money / UPI').click();
-    await page.getByRole('button', { name: 'Check for Scams' }).click();
+    await page.getByRole('button', { name: 'Check Message' }).click();
 
     await expect(page.getByRole('heading', { name: /HIGH RISK/ })).toBeVisible();
     await expect(page.getByText(/Call 1930 immediately/)).toBeVisible();

@@ -1,85 +1,117 @@
 /**
- * Scroll-story editorial sections for the Landing Page: 3-step pipeline, 5 threat surfaces, and 1930 banner.
- * Collaborators: src/client/pages/LandingPage.tsx, src/client/config/labels.ts
+ * Editorial scroll-story bands for the Landing Page: frosted glass dossier slab,
+ * scene-by-scene timeline, five threat surfaces, and closing helpline CTA.
+ * Collaborators: src/client/pages/LandingPage.tsx, src/client/config/landing-story.ts
  * Governs: PROBLEM_ALIGNMENT.md › Solution Overview
  */
 import type { JSX } from 'react';
 import type { Locale } from '../../../shared/types/contracts.js';
 import { UI_COPY } from '../../config/labels.js';
+import { SCENES, SURFACES } from '../../config/landing-story.js';
 import type { AppRoute } from '../../types/ui-state.js';
 
-const THREAT_SURFACES = [
-  {
-    id: 'surf-sms',
-    title: 'Phishing SMS & WhatsApp',
-    body: 'Flags fake KYC deadlines, electricity disconnect scares, and shortened links before you tap.',
-    route: '/app/scanner' as AppRoute,
-  },
-  {
-    id: 'surf-url',
-    title: 'Fraudulent Websites',
-    body: 'Exposes brand lookalikes, hidden subdomains, raw IP hosts, and high-abuse TLDs.',
-    route: '/app/url-inspector' as AppRoute,
-  },
-  {
-    id: 'surf-offer',
-    title: 'Fake Offers & Job Traps',
-    body: 'Catches unsolicited prize claims and "daily income" prepaid Telegram task schemes.',
-    route: '/app/scanner' as AppRoute,
-  },
-  {
-    id: 'surf-email',
-    title: 'Suspicious Emails',
-    body: 'Inspects invoice lures, password-reset warnings, and spoofed support sender domains.',
-    route: '/app/scanner' as AppRoute,
-  },
-  {
-    id: 'surf-se',
-    title: 'Social Engineering',
-    body: 'Breaks down digital arrest calls, secrecy demands, and family emergency UPI pretexts.',
-    route: '/app/social-engineering' as AppRoute,
-  },
-] as const;
-
-function PipelineSection(): JSX.Element {
+function FrostedDossierBand(): JSX.Element {
   return (
-    <section className="landing-section landing-container" aria-labelledby="how-decides-heading">
-      <h2 id="how-decides-heading">How ScamSentry decides in three transparent layers</h2>
-      <p className="landing-section-sub">
-        Deterministic forensics compute the risk score first; Gemini AI adds calm explanation; your
-        exposure context orders the rescue steps.
+    <section className="narrative-band landing-container" aria-label="How messages are inspected">
+      <p className="narrative-statement">
+        Every day, urgent links, fake job offers, and spoofed bank alerts arrive{' '}
+        <span>looking identical to real ones.</span> ScamSentry freezes each message before a single
+        tap.
       </p>
-      <div className="pipeline-grid">
-        <article className="story-card">
-          <span className="story-step-num">1</span>
-          <h3>Deterministic Forensic Rules</h3>
-          <p>
-            Inspects domain lookalikes, OTP/PIN demands, UPI QR collect traps, and coercion markers
-            with 100% reproducible scoring.
-          </p>
-        </article>
-        <article className="story-card">
-          <span className="story-step-num">2</span>
-          <h3>Grounded Gemini AI Explanation</h3>
-          <p>
-            Explains why a message is risky in plain English or Hindi while quoting only verbatim
-            phrases present in your input.
-          </p>
-        </article>
-        <article className="story-card">
-          <span className="story-step-num">3</span>
-          <h3>Context-Tailored Prevention</h3>
-          <p>
-            Adapts steps based on whether you have not clicked, opened a link, shared an OTP, or
-            already sent money via UPI.
-          </p>
-        </article>
+      <div className="glass-dossier-stack" aria-hidden="true">
+        <div className="glass-slab-back" />
+        <div className="glass-slab">
+          <div className="glass-slab-top">
+            <span>ScamSentry Dossier</span>
+            <span className="mono">MSG/2026/0841</span>
+          </div>
+          <h2 className="glass-slab-title">KYC Phishing</h2>
+          <p className="glass-slab-sub">Sender: +91-98201-44910</p>
+          <div className="glass-ledger">
+            <div className="glass-ledger-row">
+              <span>Lookalike domain</span>
+              <strong>sbi-kyc-verify.xyz</strong>
+            </div>
+            <div className="glass-ledger-row">
+              <span>Coercion window</span>
+              <strong>within 2 hours</strong>
+            </div>
+            <div className="glass-ledger-row">
+              <span>Credential demand</span>
+              <strong>Share OTP</strong>
+            </div>
+          </div>
+          <div className="glass-verdict-row">
+            <span className="glass-score">86 / 100</span>
+            <span className="glass-seal">Scam flagged</span>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Render scroll-revealed story bands below the 100dvh landing hero. */
+function TimelineBand(): JSX.Element {
+  return (
+    <section id="how-it-works" className="timeline-band landing-container">
+      <h2 className="band-heading">One suspicious message, scene by scene.</h2>
+      <p className="band-sub">
+        From the moment you paste an SMS, email, or link, four deterministic layers isolate the trap
+        and build your recovery checklist.
+      </p>
+      <div className="timeline-track mono">
+        <span>0.1s · URL Dissection</span>
+        <span>2.0s · Actionable Guidance</span>
+      </div>
+      <div className="scene-grid">
+        {SCENES.map((scene) => (
+          <article key={scene.time} className="scene-card">
+            <div>
+              <div className="scene-time mono">{scene.time}</div>
+              <h3>{scene.title}</h3>
+              <p>{scene.body}</p>
+            </div>
+            <div className="scene-vignette mono">{scene.vignette}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SurfacesBand({
+  onNavigate,
+}: {
+  readonly onNavigate: (route: AppRoute) => void;
+}): JSX.Element {
+  return (
+    <section id="surfaces" className="surfaces-band landing-container">
+      <h2 className="band-heading">Five threat surfaces, one calm shield.</h2>
+      <p className="band-sub">
+        Built for everyday citizens, parents, and small teams—with offline resilience and bilingual
+        clarity.
+      </p>
+      <div className="surface-editorial-grid">
+        {SURFACES.map((item) => (
+          <a
+            key={item.id}
+            href={item.route}
+            className={`surface-editorial-card tone-${item.tone}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(item.route);
+            }}
+          >
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Render editorial story sections below the full-viewport hero. */
 export function LandingBands({
   locale,
   onNavigate,
@@ -90,41 +122,32 @@ export function LandingBands({
   const copy = UI_COPY[locale];
   return (
     <>
-      <PipelineSection />
-      <section className="landing-section landing-container" aria-labelledby="surfaces-heading">
-        <h2 id="surfaces-heading">Five digital scam surfaces covered</h2>
-        <p className="landing-section-sub">
-          Jump straight into any workspace module or practice spotting traps before they reach your
-          family.
-        </p>
-        <div className="surface-grid">
-          {THREAT_SURFACES.map((item) => (
-            <article key={item.id} className="story-card">
-              <h3>{item.title}</h3>
-              <p style={{ marginBottom: '0.75rem' }}>{item.body}</p>
+      <FrostedDossierBand />
+      <TimelineBand />
+      <SurfacesBand onNavigate={onNavigate} />
+      <section id="helpline" className="closing-cta-band landing-container">
+        <div className="closing-grid">
+          <div>
+            <h2 className="closing-headline">Check the link before your family taps it.</h2>
+            <div className="landing-cta-row">
               <a
-                href={item.route}
-                style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--brand-indigo)' }}
+                href="/app/scanner"
+                className="landing-primary-btn"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(item.route);
+                  onNavigate('/app/scanner');
                 }}
               >
-                Open module →
+                {copy.heroCta}
               </a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="landing-section landing-container" aria-label="Emergency helpline">
-        <div className="helpline-banner">
-          <div>
-            <h2>{copy.emergencyHeading}</h2>
-            <p>{copy.emergencyBody}</p>
+              <a href="tel:1930" className="landing-secondary-btn">
+                {copy.emergencyCta}
+              </a>
+            </div>
           </div>
-          <a href="tel:1930" className="helpline-cta">
-            {copy.emergencyCta}
-          </a>
+          <p style={{ maxWidth: '38ch', color: 'var(--ink-secondary)', margin: 0 }}>
+            {copy.emergencyBody}
+          </p>
         </div>
       </section>
     </>

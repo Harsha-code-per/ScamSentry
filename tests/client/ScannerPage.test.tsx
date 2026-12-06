@@ -74,7 +74,7 @@ describe('ScannerPage UI flow', () => {
 
     render(<ScannerPage locale="en" />);
 
-    await user.click(screen.getByRole('button', { name: 'Check for Scams' }));
+    await user.click(screen.getByRole('button', { name: 'Check Message' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Enter at least 8 characters');
 
     await user.click(screen.getByRole('button', { name: 'SBI KYC SMS' }));
@@ -82,14 +82,14 @@ describe('ScannerPage UI flow', () => {
     await user.click(screen.getByLabelText('SMS / WhatsApp'));
     await user.click(screen.getByLabelText('Helping a parent / elder'));
     await user.click(screen.getByLabelText('Sent money / UPI'));
-    await user.click(screen.getByRole('button', { name: 'Check for Scams' }));
+    await user.click(screen.getByRole('button', { name: 'Check Message' }));
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /HIGH RISK/ })).toBeInTheDocument();
     });
     expect(document.activeElement?.tagName).toBe('H2');
 
-    await user.click(screen.getByRole('button', { name: 'Copy Family Warning Alert' }));
+    await user.click(screen.getByRole('button', { name: 'Copy Family Warning' }));
     await waitFor(() => {
       expect(screen.getByText(/Copied warning summary/)).toBeInTheDocument();
     });
@@ -116,18 +116,18 @@ describe('ScannerPage UI flow', () => {
       screen.getByLabelText(/संदिग्ध संदेश/),
       'Official PNR ticket confirmed on irctc.co.in',
     );
-    await user.click(screen.getByRole('button', { name: 'धोखाधड़ी की जांच करें' }));
+    await user.click(screen.getByRole('button', { name: 'संदेश जांचें' }));
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /कम जोखिम/ })).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('button', { name: 'धोखाधड़ी की जांच करें' }));
+    await user.click(screen.getByRole('button', { name: 'संदेश जांचें' }));
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /संदिग्ध:/ })).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('button', { name: 'धोखाधड़ी की जांच करें' }));
+    await user.click(screen.getByRole('button', { name: 'संदेश जांचें' }));
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent('Service paused');
     });

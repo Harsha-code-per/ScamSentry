@@ -16,7 +16,6 @@ import { MobileBottomTabs, SidebarRail } from './WorkspaceNav.js';
 export interface WorkspaceShellProps {
   readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
-  readonly statusText: string;
   readonly onToggleLocale: () => void;
   readonly onNavigate: (route: AppRoute) => void;
   readonly children: ReactNode;
@@ -30,13 +29,11 @@ function getCurrentLabel(route: Exclude<AppRoute, '/'>, locale: Locale): string 
 function WorkspaceTopbar({
   route,
   locale,
-  statusText,
   onToggleLocale,
   onNavigate,
 }: {
   readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
-  readonly statusText: string;
   readonly onToggleLocale: () => void;
   readonly onNavigate: (route: AppRoute) => void;
 }): JSX.Element {
@@ -62,10 +59,6 @@ function WorkspaceTopbar({
         </div>
       </div>
       <div className="ws-topbar-right">
-        <span className="ws-live-badge" role="status" aria-live="polite">
-          <span className="status-dot" aria-hidden="true" />
-          <span>{statusText}</span>
-        </span>
         <button
           type="button"
           className="landing-lang-btn"
@@ -84,7 +77,6 @@ function WorkspaceTopbar({
 export function WorkspaceShell({
   route,
   locale,
-  statusText,
   onToggleLocale,
   onNavigate,
   children,
@@ -121,7 +113,6 @@ export function WorkspaceShell({
         <WorkspaceTopbar
           route={route}
           locale={locale}
-          statusText={statusText}
           onToggleLocale={onToggleLocale}
           onNavigate={onNavigate}
         />

@@ -4,10 +4,11 @@
 
 [![CI](https://github.com/Harsha-code-per/ScamSentry/actions/workflows/ci.yml/badge.svg)](https://github.com/Harsha-code-per/ScamSentry/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Harsha-code-per/ScamSentry/actions/workflows/codeql.yml/badge.svg)](https://github.com/Harsha-code-per/ScamSentry/actions/workflows/codeql.yml)
-![Coverage](https://img.shields.io/badge/coverage-96.74%25%20lines-0f766e)
+![Coverage](https://img.shields.io/badge/coverage-96.67%25%20lines-0f766e)
 ![Accessibility](https://img.shields.io/badge/WCAG%202.2%20AA-0%20violations-1e1b4b)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+- **Live Deployment:** https://scamsentry-6s4q.onrender.com
 - **Stack:** TypeScript, React 19, Vite, Hono (`@hono/node-server`), Zod v4 (`jitless`), Google Gemini (`@google/genai`), Vitest, Playwright + `@axe-core/playwright`
 - **Bilingual Support:** English & हिन्दी (Devanagari)
 
@@ -158,7 +159,7 @@ npm run dev:client     # starts Vite on :5173
 
 | Check                                            | Command              | Verified Result                                                           |
 | ------------------------------------------------ | -------------------- | ------------------------------------------------------------------------- |
-| Format, Lint, Types, Unit + Coverage, Build      | `npm run verify`     | **Pass** (`14` test files, `27` tests, `96.74%` lines, `0` lint warnings) |
+| Format, Lint, Types, Unit + Coverage, Build      | `npm run verify`     | **Pass** (`15` test files, `28` tests, `96.67%` lines, `0` lint warnings) |
 | Production Dependency Audit                      | `npm run audit:prod` | **0 vulnerabilities**                                                     |
 | Playwright + Axe WCAG 2.2 AA (Desktop + Pixel 7) | `npm run test:e2e`   | **4/4 passed, 0 violations**                                              |
 | PromptWars Quality Audit                         | `npm run audit:cq`   | **0 findings**                                                            |

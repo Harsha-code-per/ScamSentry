@@ -1,13 +1,13 @@
 /**
- * Cinematic 100dvh Landing Page telling the story of ScamSentry ("Pause before you tap").
- * Features the animated Intercepted Inbox stage, 3-step decision pipeline, 5 threat surfaces, and 1930 banner.
- * Collaborators: HeroInboxStage.tsx, BrandLogo.tsx, LandingBands.tsx
+ * Cinematic Landing Page with asymmetrical full-viewport hero, swirling particle canvas,
+ * clean editorial navbar, and scroll story sections.
+ * Collaborators: HeroParticleCanvas.tsx, BrandLogo.tsx, LandingBands.tsx
  * Governs: ACCESSIBILITY.md › Landmarks, PROBLEM_ALIGNMENT.md › Core Story
  */
 import type { JSX } from 'react';
 import type { Locale } from '../../shared/types/contracts.js';
 import { BrandLogo } from '../components/layout/BrandLogo.js';
-import { HeroInboxStage } from '../components/layout/HeroInboxStage.js';
+import { HeroParticleCanvas } from '../components/layout/HeroParticleCanvas.js';
 import { LandingBands } from '../components/layout/LandingBands.js';
 import { UI_COPY } from '../config/labels.js';
 import type { AppRoute } from '../types/ui-state.js';
@@ -15,17 +15,11 @@ import type { AppRoute } from '../types/ui-state.js';
 /** Props for LandingPage view. */
 export interface LandingPageProps {
   readonly locale: Locale;
-  readonly statusText: string;
   readonly onToggleLocale: () => void;
   readonly onNavigate: (route: AppRoute) => void;
 }
 
-function LandingHeader({
-  locale,
-  statusText,
-  onToggleLocale,
-  onNavigate,
-}: LandingPageProps): JSX.Element {
+function LandingHeader({ locale, onToggleLocale, onNavigate }: LandingPageProps): JSX.Element {
   const copy = UI_COPY[locale];
   return (
     <header className="landing-topbar landing-container">
@@ -40,11 +34,18 @@ function LandingHeader({
         <BrandLogo size={30} />
         <span>{copy.brandTitle}</span>
       </a>
-      <div className="landing-top-actions">
-        <span className="landing-status-chip" role="status" aria-live="polite">
-          <span className="status-dot" aria-hidden="true" />
-          <span>{statusText}</span>
-        </span>
+      <nav className="landing-nav-links" aria-label="Landing sections">
+        <a href="#how-it-works" className="landing-text-link">
+          {locale === 'hi' ? 'यह कैसे काम करता है' : 'How it works'}
+        </a>
+        <a href="#surfaces" className="landing-text-link">
+          {locale === 'hi' ? 'सुरक्षा दायरा' : 'What it catches'}
+        </a>
+        <a href="#helpline" className="landing-text-link">
+          {locale === 'hi' ? '1930 हेल्पलाइन' : 'Helpline'}
+        </a>
+      </nav>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
         <button
           type="button"
           className="landing-lang-btn"
@@ -62,7 +63,7 @@ function LandingHeader({
             onNavigate('/app/scanner');
           }}
         >
-          {copy.heroCta}
+          {locale === 'hi' ? 'स्कैनर खोलें' : 'Open Shield'}
         </a>
       </div>
     </header>
@@ -79,47 +80,43 @@ export function LandingPage(props: LandingPageProps): JSX.Element {
       </a>
       <LandingHeader {...props} />
       <main id="landing-main" tabIndex={-1}>
-        <section className="landing-hero landing-container" aria-labelledby="landing-h1">
-          <div>
-            <span className="landing-eyebrow">{copy.heroEyebrow}</span>
-            <h1 id="landing-h1">{copy.heroHeadline}</h1>
-            <p className="landing-lead">{copy.heroSubhead}</p>
-            <div className="landing-cta-row">
-              <a
-                href="/app/scanner"
-                className="landing-primary-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  props.onNavigate('/app/scanner');
-                }}
-              >
-                {copy.heroCta}
-              </a>
-              <a
-                href="/app/url-inspector"
-                className="landing-secondary-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  props.onNavigate('/app/url-inspector');
-                }}
-              >
-                {copy.heroSecondaryCta}
-              </a>
+        <section className="landing-hero-stage" aria-labelledby="landing-h1">
+          <HeroParticleCanvas />
+          <div className="landing-container">
+            <div className="landing-hero-content">
+              <h1 id="landing-h1">{copy.heroHeadline}</h1>
+              <p className="landing-lead">{copy.heroSubhead}</p>
+              <div className="landing-cta-row">
+                <a
+                  href="/app/scanner"
+                  className="landing-primary-btn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    props.onNavigate('/app/scanner');
+                  }}
+                >
+                  {copy.heroCta}
+                </a>
+                <a
+                  href="/app/url-inspector"
+                  className="landing-secondary-btn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    props.onNavigate('/app/url-inspector');
+                  }}
+                >
+                  {copy.heroSecondaryCta}
+                </a>
+              </div>
             </div>
-            <ul className="landing-trust-strip">
-              <li>Zero personal text stored</li>
-              <li>Works offline with rules fallback</li>
-              <li>English &amp; हिन्दी support</li>
-            </ul>
           </div>
-          <HeroInboxStage locale={props.locale} />
         </section>
 
         <LandingBands locale={props.locale} onNavigate={props.onNavigate} />
       </main>
       <footer className="landing-footer landing-container">
         <span>{copy.privacyGuarantee}</span>
-        <span>Official India Reporting: 1930 • cybercrime.gov.in • sancharsaathi.gov.in</span>
+        <span>India Cyber Crime Helpline: 1930 · cybercrime.gov.in · sancharsaathi.gov.in</span>
       </footer>
     </div>
   );

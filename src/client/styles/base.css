@@ -1,4 +1,4 @@
-/* Base typography, landmarks, accessibility rings, and reduced-motion rules */
+/* Base typography, editorial display scaling, landmarks, and reduced-motion rules */
 *,
 *::before,
 *::after {
@@ -18,10 +18,12 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 img,
-svg {
+svg,
+canvas {
   display: block;
   max-width: 100%;
 }
@@ -50,10 +52,10 @@ textarea:focus-visible,
   top: 0;
   z-index: 1000;
   padding: 0.6rem 1rem;
-  background: var(--brand-indigo);
+  background: var(--brand-ink);
   color: #ffffff;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   text-decoration: none;
 }
 
