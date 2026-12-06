@@ -9,7 +9,14 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json-summary'],
       include: ['src/**/*.ts', 'src/**/*.tsx'],
-      exclude: ['src/client/main.tsx', 'src/server/index.ts', 'src/**/*.d.ts'],
+      exclude: [
+        'src/client/main.tsx',
+        'src/server/index.ts',
+        'src/**/*.d.ts',
+        'src/server/types/ports.ts',
+        'src/client/types/ui-state.ts',
+        'src/server/features/**/strategies/types.ts',
+      ],
       thresholds: {
         lines: 95,
         functions: 90,

@@ -74,7 +74,7 @@ function resolveChannel(input: ChannelInput): ThreatChannel {
   if (content.trim().split(/\s+/).length <= 2 && urlCount > 0) {
     return 'fraudulent_website';
   }
-  if (/\b(subject:|from:|dear\s+customer|invoice\s+attached)\b/i.test(content)) {
+  if (/\b(?:subject:|from:|dear\s+customer|invoice\s+attached)/i.test(content)) {
     return 'suspicious_email';
   }
   if (ids.has('impersonation') || ids.has('payment-trap')) {

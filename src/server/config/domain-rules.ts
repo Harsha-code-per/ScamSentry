@@ -94,7 +94,7 @@ export const URL_RULE_WEIGHTS = {
   riskyTld: 28,
   deepSubdomain: 22,
   maxSafeHostnameSegments: 4,
-  shortenerRedirect: 25,
+  shortenerRedirect: 32,
 } as const;
 
 /** Deterministic forensic risk weights for message and social-engineering strategies. */
