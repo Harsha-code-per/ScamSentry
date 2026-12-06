@@ -14,6 +14,7 @@ import type {
 import { UI_COPY } from '../../config/labels.js';
 import type { AsyncState } from '../../types/ui-state.js';
 import { ActionPlanList, ForensicSignalsList } from './ActionPlanList.js';
+import { VerdictIdleCard } from './VerdictIdleCard.js';
 
 const VERDICT_CLASS: Readonly<Record<RiskVerdict, string>> = {
   HIGH_RISK: 'verdict-high',
@@ -118,7 +119,7 @@ function VerdictIdleOrError({
   const copy = UI_COPY[locale];
   if (state.status === 'loading') {
     return (
-      <section className="panel-card" aria-live="polite" role="status">
+      <section className="panel-card verdict-idle-card" aria-live="polite" role="status">
         <h2 style={{ marginTop: 0 }}>{copy.analyzingBtn}</h2>
         <p style={{ color: 'var(--ink-secondary)', marginBottom: 0 }}>
           Inspecting domain lookalikes, urgency markers, and payment traps…
@@ -134,18 +135,7 @@ function VerdictIdleOrError({
       </section>
     );
   }
-  return (
-    <section className="panel-card" aria-live="polite">
-      <h2 style={{ marginTop: 0 }}>
-        {locale === 'hi' ? 'जांच परिणाम यहाँ दिखेंगे' : 'Inspection Results'}
-      </h2>
-      <p style={{ color: 'var(--ink-secondary)', marginBottom: 0 }}>
-        {locale === 'hi'
-          ? 'ऊपर दिए गए किसी उदाहरण को चुनें या कोई संदेश पेस्ट करके जांच शुरू करें।'
-          : 'Pick a sample message on the left or paste any SMS, email, offer, or link to inspect it.'}
-      </p>
-    </section>
-  );
+  return <VerdictIdleCard locale={locale} />;
 }
 
 /** Render Threat Scanner verdict, context-tailored action steps, and evidence breakdown. */

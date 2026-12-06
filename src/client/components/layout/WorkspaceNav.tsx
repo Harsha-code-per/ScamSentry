@@ -9,30 +9,7 @@ import { UI_COPY } from '../../config/labels.js';
 import { getNavLabel, WORKSPACE_NAV, type WorkspaceNavItem } from '../../config/nav.js';
 import type { AppRoute } from '../../types/ui-state.js';
 import { BrandLogo } from './BrandLogo.js';
-
-const NAV_ICON_PATHS: Readonly<Record<Exclude<AppRoute, '/'>, string>> = {
-  '/app/scanner': 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm10 17-4.35-4.35',
-  '/app/url-inspector':
-    'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
-  '/app/social-engineering': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v4l2.5 2.5',
-  '/app/prevention': 'M12 2L4 6v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V6l-8-4Z',
-};
-
-function NavIcon({ route }: { readonly route: Exclude<AppRoute, '/'> }): JSX.Element {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden="true"
-    >
-      <path d={NAV_ICON_PATHS[route]} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { LanguageIcon, NavIcon, SidebarToggleIcon } from './SidebarIcons.js';
 
 function SidebarGroup({
   title,
@@ -53,34 +30,30 @@ function SidebarGroup({
     <div>
       {!collapsed && <p className="ws-nav-section-label">{title}</p>}
       <ul className="ws-nav-list">
-        {items.map((item) => (
-          <li key={item.to}>
-            <a
-              href={item.to}
-              className="ws-nav-link"
-              aria-current={route === item.to ? 'page' : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(item.to);
-              }}
-            >
-              <NavIcon route={item.to} />
-              {!collapsed && <span>{getNavLabel(item, locale)}</span>}
-            </a>
-          </li>
-        ))}
+        {items.map((item) => {
+          const label = getNavLabel(item, locale);
+          return (
+            <li key={item.to}>
+              <a
+                href={item.to}
+                className="ws-nav-link"
+                title={collapsed ? label : undefined}
+                aria-label={collapsed ? label : undefined}
+                aria-current={route === item.to ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.to);
+                }}
+              >
+                <NavIcon route={item.to} />
+                {!collapsed && <span>{label}</span>}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
-}
-
-function resolveLanguageButtonText(
-  locale: Locale,
-  collapsed: boolean,
-  compactLabel: string,
-): string {
-  if (!collapsed) return compactLabel;
-  return locale === 'en' ? 'हिं' : 'EN';
 }
 
 function SidebarBottom(props: {
@@ -98,16 +71,56 @@ function SidebarBottom(props: {
         className="ws-sidebar-lang-btn"
         lang={locale === 'en' ? 'hi' : 'en'}
         aria-label={copy.switchLanguageLabel}
+        title={copy.switchLanguageLabel}
         onClick={onToggleLocale}
       >
-        {resolveLanguageButtonText(locale, collapsed, copy.switchLanguageCompact)}
+        <LanguageIcon />
+        {!collapsed && <span>{copy.switchLanguageCompact}</span>}
       </button>
       {!collapsed && <p className="ws-sidebar-note">{copy.privacyGuarantee}</p>}
     </div>
   );
 }
 
-/** Render collapsible Cadence-style white sidebar with integrated language control. */
+function SidebarHeader(props: {
+  readonly locale: Locale;
+  readonly collapsed: boolean;
+  readonly onToggleCollapse: () => void;
+  readonly onNavigate: (route: AppRoute) => void;
+}): JSX.Element {
+  const { locale, collapsed, onToggleCollapse, onNavigate } = props;
+  const label = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+
+  return (
+    <div className="ws-sidebar-header">
+      {!collapsed && (
+        <a
+          href="/"
+          className="ws-brand-link"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+        >
+          <BrandLogo size={24} />
+          <span>{UI_COPY[locale].brandTitle}</span>
+        </a>
+      )}
+      <button
+        type="button"
+        className="ws-collapse-btn"
+        aria-expanded={!collapsed}
+        aria-label={label}
+        title={label}
+        onClick={onToggleCollapse}
+      >
+        <SidebarToggleIcon />
+      </button>
+    </div>
+  );
+}
+
+/** Render collapsible white sidebar where the sidebar toggle icon replaces the brand when closed. */
 export function SidebarRail(props: {
   readonly route: Exclude<AppRoute, '/'>;
   readonly locale: Locale;
@@ -117,37 +130,18 @@ export function SidebarRail(props: {
   readonly onNavigate: (route: AppRoute) => void;
 }): JSX.Element {
   const { route, locale, collapsed, onToggleCollapse, onToggleLocale, onNavigate } = props;
-  const copy = UI_COPY[locale];
-  const inspectTitle = locale === 'hi' ? 'जांच' : 'Inspect';
-  const protectTitle = locale === 'hi' ? 'सुरक्षा' : 'Protection';
 
   return (
     <aside className={`ws-sidebar${collapsed ? ' collapsed' : ''}`} aria-label="Workspace tools">
-      <div className="ws-sidebar-header">
-        <a
-          href="/"
-          className="ws-brand-link"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
-        >
-          <BrandLogo size={26} />
-          {!collapsed && <span>{copy.brandTitle}</span>}
-        </a>
-        <button
-          type="button"
-          className="ws-collapse-btn"
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          onClick={onToggleCollapse}
-        >
-          {collapsed ? '→' : '←'}
-        </button>
-      </div>
-      <nav aria-label="Primary modules" style={{ display: 'grid', gap: '1rem', width: '100%' }}>
+      <SidebarHeader
+        locale={locale}
+        collapsed={collapsed}
+        onToggleCollapse={onToggleCollapse}
+        onNavigate={onNavigate}
+      />
+      <nav aria-label="Primary modules" className="ws-nav-groups">
         <SidebarGroup
-          title={inspectTitle}
+          title={locale === 'hi' ? 'जांच' : 'Inspect'}
           items={WORKSPACE_NAV.slice(0, 2)}
           route={route}
           locale={locale}
@@ -155,7 +149,7 @@ export function SidebarRail(props: {
           onNavigate={onNavigate}
         />
         <SidebarGroup
-          title={protectTitle}
+          title={locale === 'hi' ? 'सुरक्षा' : 'Protection'}
           items={WORKSPACE_NAV.slice(2)}
           route={route}
           locale={locale}

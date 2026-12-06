@@ -66,7 +66,7 @@ function ContentTextFields({
         <textarea
           id="threat-content-input"
           className="field-textarea"
-          rows={5}
+          rows={4}
           maxLength={4000}
           value={form.content}
           aria-invalid={validationError !== null}
