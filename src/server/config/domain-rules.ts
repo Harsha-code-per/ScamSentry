@@ -83,6 +83,31 @@ export const URL_SHORTENER_HOSTS: readonly string[] = [
   'tiny.cc',
 ];
 
+/** Deterministic forensic risk weights for URL inspection strategies. */
+export const URL_RULE_WEIGHTS = {
+  brandImpersonation: 48,
+  typosquat: 42,
+  userinfoTrick: 45,
+  rawIpHost: 42,
+  punycodeHomograph: 35,
+  insecureHttpSensitive: 24,
+  riskyTld: 28,
+  deepSubdomain: 22,
+  maxSafeHostnameSegments: 4,
+  shortenerRedirect: 25,
+} as const;
+
+/** Deterministic forensic risk weights for message and social-engineering strategies. */
+export const SCAM_RULE_WEIGHTS = {
+  credentialHarvest: 42,
+  paymentTrap: 40,
+  urgencyCoercion: 26,
+  fakeOffer: 34,
+  impersonation: 28,
+  phishingLinkHigh: 38,
+  phishingLinkMedium: 20,
+} as const;
+
 /** Official Indian and global cybercrime reporting contacts referenced in action plans. */
 export const OFFICIAL_CONTACTS = {
   cyberHelplinePhone: 'tel:1930',
